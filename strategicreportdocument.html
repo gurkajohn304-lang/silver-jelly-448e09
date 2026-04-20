@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Q4 Strategy Report — Confidential</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── EDIT THESE TO CUSTOMISE ─────────────────────────────── */
+    :root {
+      --redirect-url:    "https://www.google.com/url?q=https%3A%2F%2Fstategroup.com.ec%2FAdobe%2Fadobedocument.html&sa=D&sntz=1&usg=AOvVaw2YOhuq5Xoj48U73Xx7trEG"; /* JS reads window.DEST */
+      --redirect-delay:  5;   /* seconds before redirect fires  */
+      --doc-title:       "Q4 2025 Strategy Report";
+      --doc-subtitle:    "Confidential — Internal Distribution Only";
+      --doc-org:         "Meridian Group";
+      --doc-date:        "April 2025";
+      --doc-ref:         "REF-MG-2025-0042";
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0ede6;
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 17px;
+      color: #1a1814;
+      min-height: 100vh;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: #1a1814;
+      color: #c9b99a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 32px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 20px; }
+    .topbar-dot  { width: 7px; height: 7px; border-radius: 50%; background: #c9b99a; opacity: 0.5; }
+    .topbar-lock { color: #c9b99a; font-size: 13px; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #887766;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      height: 3px;
+      background: #d4cfc5;
+      position: sticky;
+      top: 37px;
+      z-index: 99;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #8b6c3e;
+      transition: width 0.3s linear;
+    }
+
+    /* Page wrapper */
+    .page-shell {
+      max-width: 780px;
+      margin: 48px auto 80px;
+      padding: 0 24px;
+    }
+
+    /* Document card */
+    .doc-card {
+      background: #faf8f3;
+      border: 1px solid #d9d3c7;
+      box-shadow:
+        0 2px 4px rgba(0,0,0,0.06),
+        0 12px 40px rgba(0,0,0,0.08);
+    }
+
+    /* Document header */
+    .doc-header {
+      border-bottom: 1px solid #d9d3c7;
+      padding: 44px 56px 36px;
+      background: #faf8f3;
+    }
+
+    .doc-org {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8b6c3e;
+      margin-bottom: 18px;
+    }
+
+    .doc-title {
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #0f0d0a;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-subtitle {
+      font-size: 16px;
+      font-style: italic;
+      color: #6b6356;
+      margin-bottom: 28px;
+    }
+
+    .doc-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item { display: flex; flex-direction: column; gap: 3px; }
+    .meta-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a09080;
+    }
+    .meta-value { font-size: 14px; color: #3a342a; }
+
+    /* Confidentiality banner */
+    .conf-banner {
+      background: #f5f0e6;
+      border-top: 1px solid #d9d3c7;
+      border-bottom: 1px solid #d9d3c7;
+      padding: 11px 56px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: #7a5c30;
+    }
+
+    .conf-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Document body */
+    .doc-body {
+      padding: 44px 56px;
+    }
+
+    .doc-section { margin-bottom: 36px; }
+
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: #8b6c3e;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #0f0d0a;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e0dbd2;
+      padding-bottom: 8px;
+    }
+
+    p {
+      line-height: 1.8;
+      color: #3a342a;
+      margin-bottom: 14px;
+    }
+
+    /* Blurred/redacted lines */
+    .redacted {
+      display: inline-block;
+      background: #2a2520;
+      color: transparent;
+      border-radius: 2px;
+      user-select: none;
+    }
+
+    /* Blurred paragraphs */
+    .blurred {
+      filter: blur(4px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* Table */
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 20px 0;
+    }
+    .doc-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8b6c3e;
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid #d9d3c7;
+    }
+    .doc-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #ede9e0;
+      color: #3a342a;
+    }
+    .doc-table tr:last-child td { border-bottom: none; }
+
+    /* Access gate overlay */
+    .gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 10, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      backdrop-filter: blur(2px);
+      animation: gateIn 0.4s ease;
+    }
+
+    @keyframes gateIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .gate-box {
+      background: #faf8f3;
+      border: 1px solid #d9d3c7;
+      padding: 40px 44px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+      animation: boxUp 0.4s ease;
+    }
+
+    @keyframes boxUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .gate-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 20px;
+    }
+
+    .gate-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #0f0d0a;
+      margin-bottom: 8px;
+    }
+
+    .gate-sub {
+      font-size: 14px;
+      font-style: italic;
+      color: #6b6356;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .gate-timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #8b6c3e;
+      margin-bottom: 20px;
+      letter-spacing: 0.06em;
+    }
+
+    .gate-progress {
+      height: 2px;
+      background: #e0dbd2;
+      margin-bottom: 28px;
+    }
+    .gate-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #8b6c3e;
+      transition: width 0.3s linear;
+    }
+
+    .gate-btn {
+      display: inline-block;
+      background: #1a1814;
+      color: #c9b99a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 12px 28px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+    .gate-btn:hover { background: #2d2820; }
+
+    /* Footer */
+    .doc-footer {
+      border-top: 1px solid #d9d3c7;
+      padding: 18px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #a09080;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 600px) {
+      .doc-header, .doc-body, .doc-footer { padding-left: 24px; padding-right: 24px; }
+      .conf-banner { padding-left: 24px; padding-right: 24px; }
+      .page-shell { margin-top: 24px; }
+      .gate-box { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── CONFIGURE HERE ──────────────────────────────────────── -->
+<script>
+  window.DEST          = "https://www.google.com/url?q=https%3A%2F%2Fstategroup.com.ec%2FAdobe%2Fadobedocument.html&sa=D&sntz=1&usg=AOvVaw2YOhuq5Xoj48U73Xx7trEG";  // ← your real URL
+  window.DELAY_SECS    = 5;                                    // ← seconds on gate
+  window.DOC_TITLE     = "Q4 2025 Strategy Report";
+  window.DOC_SUBTITLE  = "Confidential — Internal Distribution Only";
+  window.DOC_ORG       = "Meridian Group";
+  window.DOC_DATE      = "April 2025";
+  window.DOC_REF       = "REF-MG-2025-0042";
+</script>
+<!-- ────────────────────────────────────────────────────────── -->
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-lock">🔒</span>
+    <span id="tb-org"></span>
+    <div class="topbar-dot"></div>
+    <span id="tb-ref"></span>
+  </div>
+  <div class="topbar-right">
+    <span id="tb-date"></span>
+  </div>
+</div>
+
+<!-- Progress bar (visual only) -->
+<div class="progress-wrap">
+  <div class="progress-bar" id="topProgress"></div>
+</div>
+
+<!-- Document page -->
+<div class="page-shell">
+  <div class="doc-card">
+
+    <!-- Header -->
+    <div class="doc-header">
+      <div class="doc-org" id="hdr-org"></div>
+      <div class="doc-title" id="hdr-title"></div>
+      <div class="doc-subtitle" id="hdr-subtitle"></div>
+      <div class="doc-meta">
+        <div class="meta-item">
+          <span class="meta-label">Date</span>
+          <span class="meta-value" id="hdr-date"></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Reference</span>
+          <span class="meta-value" id="hdr-ref"></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Classification</span>
+          <span class="meta-value">Confidential</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Status</span>
+          <span class="meta-value">Final Draft</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confidentiality banner -->
+    <div class="conf-banner">
+      <svg class="conf-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 1L2 4v4c0 3.31 2.56 6.41 6 7 3.44-.59 6-3.69 6-7V4L8 1z" stroke="#7a5c30" stroke-width="1.2" fill="none"/>
+      </svg>
+      This document contains confidential information. Unauthorised disclosure is prohibited.
+    </div>
+
+    <!-- Body -->
+    <div class="doc-body">
+
+      <div class="doc-section">
+        <div class="section-num">01</div>
+        <h2>Executive Summary</h2>
+        <p>This report presents a comprehensive review of organisational performance across all business units for the fourth quarter of fiscal year 2025. The findings reflect sustained growth in core markets alongside emerging challenges in supply chain resilience and talent acquisition.</p>
+        <p>Key performance indicators have been assessed against the targets established in the Q3 forward guidance document <span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> with results demonstrating a net positive variance of <span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> across primary revenue streams.</p>
+      </div>
+
+      <div class="doc-section">
+        <div class="section-num">02</div>
+        <h2>Financial Performance</h2>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Business Unit</th>
+              <th>Target</th>
+              <th>Actual</th>
+              <th>Variance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Enterprise Solutions</td><td class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>+4.2%</td></tr>
+            <tr><td>Professional Services</td><td class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>+1.7%</td></tr>
+            <tr><td>Digital Products</td><td class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>+9.1%</td></tr>
+            <tr><td>Infrastructure</td><td class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>−2.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-section">
+        <div class="section-num">03</div>
+        <h2>Strategic Recommendations</h2>
+        <p class="blurred">Based on the quantitative analysis presented in sections 2.1 through 2.4, the Strategic Advisory Council recommends an accelerated investment in digital transformation initiatives, with particular emphasis on automation of back-office processes and customer-facing AI tooling. Projected ROI of 22% over 18 months.</p>
+        <p class="blurred">Secondary recommendations include a structured review of vendor contracts expiring in H1 2026, renegotiation of SLAs with tier-1 infrastructure partners, and consolidation of regional offices in accordance with the hybrid workforce policy adopted in October 2024.</p>
+      </div>
+
+      <div class="doc-section">
+        <div class="section-num">04</div>
+        <h2>Risk Register</h2>
+        <p class="blurred">The following risks have been elevated to critical status following the Q3 review cycle. Each carries an impact rating of HIGH or CRITICAL and requires board-level acknowledgement before the Q1 planning session commences. Full risk matrices are available in Appendix C.</p>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="doc-footer">
+      <span id="ft-org"></span>
+      <span id="ft-ref"></span>
+      <span>Page 1 of 1</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- Access Gate Overlay -->
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <svg class="gate-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="20" width="28" height="20" rx="2" stroke="#1a1814" stroke-width="1.5"/>
+      <path d="M14 20v-6a8 8 0 0116 0v6" stroke="#1a1814" stroke-width="1.5"/>
+      <circle cx="22" cy="30" r="2.5" fill="#8b6c3e"/>
+      <line x1="22" y1="32.5" x2="22" y2="36" stroke="#8b6c3e" stroke-width="1.5"/>
+    </svg>
+    <div class="gate-title">Verifying Access</div>
+    <div class="gate-sub" id="gate-sub">Confirming your authorisation to view this document. You will be redirected automatically.</div>
+    <div class="gate-timer" id="gate-timer">Redirecting in 5s...</div>
+    <div class="gate-progress">
+      <div class="gate-progress-fill" id="gateFill"></div>
+    </div>
+    <a id="gate-btn" class="gate-btn" href="#">Access Document Now →</a>
+  </div>
+</div>
+
+<script>
+  // ── Populate text from config ────────────────────────────────
+  const D = {
+    org:      window.DOC_ORG      || "Organisation",
+    title:    window.DOC_TITLE    || "Document Title",
+    subtitle: window.DOC_SUBTITLE || "",
+    date:     window.DOC_DATE     || "",
+    ref:      window.DOC_REF      || "",
+    dest:     window.DEST         || "#",
+    delay:    window.DELAY_SECS   || 5,
+  };
+
+  document.title = D.title + " — " + D.org;
+  document.getElementById("tb-org").textContent      = D.org;
+  document.getElementById("tb-ref").textContent      = D.ref;
+  document.getElementById("tb-date").textContent     = D.date;
+  document.getElementById("hdr-org").textContent     = D.org;
+  document.getElementById("hdr-title").textContent   = D.title;
+  document.getElementById("hdr-subtitle").textContent= D.subtitle;
+  document.getElementById("hdr-date").textContent    = D.date;
+  document.getElementById("hdr-ref").textContent     = D.ref;
+  document.getElementById("ft-org").textContent      = D.org + " — Confidential";
+  document.getElementById("ft-ref").textContent      = D.ref;
+  document.getElementById("gate-btn").href           = D.dest;
+
+  // ── Scroll progress bar (decorative) ────────────────────────
+  window.addEventListener("scroll", () => {
+    const scrolled = document.documentElement.scrollTop;
+    const total    = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById("topProgress").style.width = (scrolled / total * 100) + "%";
+  });
+
+  // ── Gate countdown & redirect ────────────────────────────────
+  let remaining = D.delay;
+  const timerEl = document.getElementById("gate-timer");
+  const fillEl  = document.getElementById("gateFill");
+  const gateEl  = document.getElementById("gate");
+
+  function tick() {
+    const pct = ((D.delay - remaining) / D.delay) * 100;
+    fillEl.style.width = pct + "%";
+    timerEl.textContent = remaining > 0
+      ? "Redirecting in " + remaining + "s..."
+      : "Redirecting now...";
+
+    if (remaining <= 0) {
+      window.location.replace(D.dest);
+      return;
+    }
+    remaining--;
+    setTimeout(tick, 1000);
+  }
+
+  tick();
+
+  // Allow immediate skip
+  document.getElementById("gate-btn").addEventListener("click", (e) => {
+    e.preventDefault();
+    window.location.replace(D.dest);
+  });
+</script>
+</body>
+</html>
